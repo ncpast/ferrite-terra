@@ -68,15 +68,15 @@ The current FD-1 prototype. The parts are listed under [Hardware](#hardware).
 
 ## System overview
 
-TERRA has three components.
-
 <p align="center">
   <img src="docs/assets/diagrams/architecture.png" alt="TERRA system architecture: the FD-1 device with its embedded software and hardware, the cloud backend and web front end, and public data sources." width="100%">
 </p>
 
+TERRA has three components.
+
 | Component | Role | Repository |
 | --- | --- | --- |
-| Embedded software | The device application: map, planning, routing, notes and the sync client | [`terra-embedded`](https://github.com/ncpast/terra-embedded), linked as [`embedded/`](embedded/) |
+| Embedded software | The device application: map, planning, routing, notes and the sync client | [`terra-embedded`](https://github.com/ncpast/terra-embedded), linked as [`embedded/`](https://github.com/ncpast/terra-embedded) |
 | Web application | Cloud backend and web front end: accounts, sync and public route sharing | `terra-web` (planned), linked as `web/` |
 | Hardware | The TERRA FD-1 handheld that runs the software | this repository |
 
