@@ -2,11 +2,11 @@
   <img src="docs/assets/brand/banner.png" alt="TERRA FD-1: offline-first field navigation. FERRITE // TERRA" width="100%">
 </p>
 
-# TERRA FD-1
+<p align="center">
+  Offline-first field navigation ecosystem.
+</p>
 
-Offline-first field navigation, by FERRITE.
-
-<p>
+<p align="center">
   <img src="https://img.shields.io/badge/C%23-111111?style=flat-square&logo=dotnet&logoColor=white" alt="C#">
   <img src="https://img.shields.io/badge/ASP.NET_Core-111111?style=flat-square&logo=dotnet&logoColor=white" alt="ASP.NET Core">
   <img src="https://img.shields.io/badge/EF_Core-111111?style=flat-square&logo=dotnet&logoColor=white" alt="Entity Framework Core">
@@ -23,7 +23,19 @@ Offline-first field navigation, by FERRITE.
   <img src="https://img.shields.io/badge/License-GPL_v3-111111?style=flat-square&logo=gnu&logoColor=white" alt="License: GPL v3">
 </p>
 
-TERRA is navigation software that runs on its own handheld device and syncs with a cloud backend. The device handles the map, position, waypoints, routes, notes and route planning by itself. It goes online for two things: downloading map data and syncing. The cloud holds your account, keeps the device and the website in sync, and hosts a public library of shared routes.
+<p align="center">
+  <a href="#the-prototype">Prototype</a> ·
+  <a href="#system-overview">Architecture</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#hardware">Hardware</a> ·
+  <a href="#embedded-software">Software</a> ·
+  <a href="#web-application">Backend</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+## About
+
+**TERRA** is navigation software that runs on its own handheld device and syncs with a cloud backend. The device handles the map, position, waypoints, routes, notes and route planning by itself. It goes online for two things: downloading map data and syncing. The cloud holds your account, keeps the device and the website in sync, and hosts a public library of shared routes.
 
 > [!NOTE]
 > TERRA is in active development. The hardware is a working prototype, and the web application is still being designed.
@@ -72,7 +84,7 @@ TERRA has three components.
 
 | Layer | Technologies |
 | --- | --- |
-| Backend | ASP.NET Core REST API (C#), Entity Framework Core, PostgreSQL + PostGIS, xUnit |
+| Backend | Modular monolith: ASP.NET Core REST API (C#), Entity Framework Core, PostgreSQL + PostGIS, xUnit |
 | Auth and sync | OAuth 2.0 Device Authorization Grant (RFC 8628), automatic two-way sync |
 | Web front end | React |
 | Device app | C++, Qt 6 (QML / Qt Quick), Qt Test, CMake |
@@ -120,7 +132,7 @@ Workspaces drive the offline data pipeline. The user draws a box of 1 to 30 km p
 
 ## Web application
 
-The backend and web front end will get their own repository, `terra-web`. The plan is an ASP.NET Core REST API with Entity Framework Core, PostgreSQL with PostGIS for spatial queries, xUnit for tests, and a React front end.
+The backend and web front end will get their own repository, `terra-web`. The plan is a modular monolith: one ASP.NET Core REST API, split internally into modules such as accounts, sync and the route library. It uses Entity Framework Core, PostgreSQL with PostGIS for spatial queries and xUnit for tests, with a React front end.
 
 On the website a user will be able to:
 
